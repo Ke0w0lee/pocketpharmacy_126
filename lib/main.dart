@@ -15,7 +15,7 @@ class Cet126Store extends StatelessWidget {
       title: 'Cet126Store',
       theme: ThemeData(
         scaffoldBackgroundColor: Colors.white,
-        // fontFamily: GoogleFonts.itim().fontFamily, // <--- 2. ลบบรรทัดนี้
+        
         primarySwatch: Colors.purple,
         appBarTheme: const AppBarTheme( // <--- เพิ่ม const ได้
           backgroundColor: Color.fromRGBO(225, 190, 231, 1), // สีม่วงพาสเทล
