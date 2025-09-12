@@ -1,27 +1,35 @@
-// === ไฟล์ lib/main.dart ===
-
 import 'package:flutter/material.dart';
-import 'screens/order.dart'; // import หน้าใหม่
+import 'screens/home_screen.dart';
 
 void main() {
-  runApp(const PharmacyApp());
+  runApp(const Cet126Store());
 }
 
-class PharmacyApp extends StatelessWidget {
-  const PharmacyApp({super.key});
+class Cet126Store extends StatelessWidget {
+  const Cet126Store({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text("รายการสั่งยา"),
-          backgroundColor: Colors.green, // เปลี่ยนสีธีม
-          centerTitle: true,
+      title: 'Cet126Store',
+      theme: ThemeData(
+        scaffoldBackgroundColor: Colors.white,
+        // fontFamily: GoogleFonts.itim().fontFamily, // <--- 2. ลบบรรทัดนี้
+        primarySwatch: Colors.purple,
+        appBarTheme: const AppBarTheme( // <--- เพิ่ม const ได้
+          backgroundColor: Color.fromRGBO(225, 190, 231, 1), // สีม่วงพาสเทล
+          foregroundColor: Colors.black,
+          elevation: 0,
+          // 3. เปลี่ยนเป็น TextStyle ธรรมดา
+          titleTextStyle: TextStyle(
+            fontSize: 22,
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
+          ),
         ),
-        body: const OrderScreen(), // เรียกใช้หน้าจอหลักใหม่
       ),
+      home: const HomeScreen(),
     );
   }
 }
